@@ -1,0 +1,26 @@
+# Throwaway: takes the first saved pictures on this branch only. Not for merging.
+name: First pictures
+on:
+  push:
+    branches: [claude/cola-first-pictures]
+permissions:
+  contents: write
+jobs:
+  take:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn build
+      - run: yarn test:site --update-snapshots || true
+      - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git add tests/site/expected
+          git -c user.name="github-actions" -c user.email="github-actions@github.com" commit -m "First pictures"
+          git push
