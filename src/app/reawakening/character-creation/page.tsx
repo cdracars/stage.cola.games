@@ -518,7 +518,7 @@ export default function CharacterCreationPage() {
         <Text className="mb-4">
           Once you’re done, email your sheet to{" "}
           <ExternalLink
-            href="staff@cola.games"
+            href="mailto:staff@cola.games"
             text="staff@cola.games"
             className="font-bold font-lex"
           />{" "}
