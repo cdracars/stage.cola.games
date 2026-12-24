@@ -40,7 +40,7 @@ const features = [
         </Text>
       </>
     ),
-    image: "/images/cthulhu1929/Inheritace Square.jpg",
+    image: "/images/cthulhu1929/inheritace square.jpg",
     link: "/cthulhu-1929",
   },
 ];

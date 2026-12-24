@@ -48,7 +48,7 @@ const Header = () => {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "/about-us" },
+    { name: "About Us", href: "/about-uz" },
     { name: "Cthulhu 1929", href: "/cthulhu-1929" },
     { name: "Events", href: "/events" },
   ];

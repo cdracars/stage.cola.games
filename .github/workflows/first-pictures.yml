@@ -18,9 +18,4 @@ jobs:
       - run: corepack enable
       - run: yarn install --immutable
       - run: yarn build
-      - run: yarn test:site --update-snapshots || true
-      - run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git add tests/site/expected
-          git -c user.name="github-actions" -c user.email="github-actions@github.com" commit -m "First pictures"
-          git push
+      - run: yarn test:site

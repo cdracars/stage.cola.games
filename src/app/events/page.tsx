@@ -4,7 +4,7 @@ import EventCard from "@/components/ui/EventCard";
 const events = [
   {
     title: "Cthulhu Live: The Inheritance of Ambrose Wincrest",
-    date: "October 24th, 2026",
+    date: "October 25th, 2026",
     time: "3:30 - 11:30PM",
     location:
       "Edmond American Legion Hall\n101 E. 5th Street, Edmond, Oklahoma 73034",
