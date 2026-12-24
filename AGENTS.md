@@ -232,7 +232,11 @@ For chronicle pages in particular:
 Preferred local commands:
 
 - `npx tsc --noEmit`
+- `yarn test`
 - `yarn build`
+- `yarn test:site` after a build. Its pictures only match in the container named in `README.md`
+
+When a page changes on purpose, update `tests/site/expected/` in the same commit. Never update it just to turn a check green.
 
 If a command cannot be run, say so clearly.
 

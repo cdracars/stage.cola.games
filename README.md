@@ -37,6 +37,31 @@ Notes:
 - `src/components/` - shared UI/layout components
 - `public/` - static assets copied into the export
 - `.github/workflows/deploy-prod.yml` - production deployment workflow
+- `.github/workflows/checks.yml` and `tests/site` - checks for every page
+
+## Site Checks
+
+`.github/workflows/checks.yml` runs on every pull request and on `main`. It checks types, runs the unit tests, builds the site, then opens all 19 pages and fails if:
+
+- a page is missing, or a new one isn't listed in `tests/site/pages.ts`
+- a page looks different on a phone or desktop screen
+- a page's words or links changed
+- a link inside the site is broken, or a picture or file is missing
+
+Links to other sites are checked for `https://` only, not opened.
+
+It never deploys. Only a `v*` tag does that.
+
+### When you change a page on purpose
+
+The saved words and pictures in `tests/site/expected/` have to change with it. Take new pictures in the same container the checks use, because fonts differ between computers:
+
+```bash
+yarn build
+docker run --rm --ipc=host -v "$PWD:/site" -w /site mcr.microsoft.com/playwright:v1.66.1-noble npx playwright test --update-snapshots
+```
+
+Look at the changed pictures before you commit them. Without Docker, open the failed run on GitHub and download `site-check`, which has the new pictures and a report showing what changed.
 
 ## Staging Workflow
 
