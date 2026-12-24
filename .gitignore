@@ -40,6 +40,8 @@ Thumbs.db
 # Testing and coverage
 coverage/
 *.lcov
+playwright-report/
+test-results/
 
 # Temporary files
 *.tmp

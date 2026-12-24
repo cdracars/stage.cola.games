@@ -1,0 +1,50 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    # The saved pictures were taken in this container, so fonts always match.
+    # Keep its version the same as @playwright/test in package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - run: corepack enable
+
+      - run: yarn install --immutable
+
+      - name: Check types
+        run: yarn tsc --noEmit
+
+      - name: Run unit tests
+        run: yarn test
+
+      - name: Build site
+        run: yarn build
+
+      - name: Check every page
+        run: yarn test:site
+
+      - name: Keep the pictures that didn't match
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check
+          path: |
+            playwright-report/
+            test-results/
+            tests/site/expected/
+          retention-days: 14
